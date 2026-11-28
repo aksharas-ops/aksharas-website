@@ -162,3 +162,19 @@
     if (event.target === dialog) dialog.close();
   });
 })();
+
+
+/* V50: Rotate through all supplied images within each Explore Our Menu tile. */
+(() => {
+  const slideshows = [...document.querySelectorAll('[data-menu-slideshow]')];
+  slideshows.forEach((container, index) => {
+    const slides = [...container.querySelectorAll('.category-slide')];
+    if (slides.length < 2) return;
+    let active = 0;
+    window.setInterval(() => {
+      slides[active].classList.remove('is-active');
+      active = (active + 1) % slides.length;
+      slides[active].classList.add('is-active');
+    }, 3200 + (index * 170));
+  });
+})();
