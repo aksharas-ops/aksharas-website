@@ -1753,11 +1753,11 @@ body{
 @media(prefers-reduced-motion:reduce){.category-media .category-slide{transition:none}}
 
 
-/* V60: Hero slides are prepared as wide banners with the complete plate
-   already composed inside the image. Fill the visual frame without blank side bands. */
+/* V58: Show the complete hero food plate instead of cropping it.
+   The full image is fitted inside the existing hero frame on desktop and mobile. */
 .hero-visual img,
 .hero-visual .hero-slide {
-  object-fit: cover !important;
+  object-fit: contain !important;
   object-position: center center !important;
   background: #e8d8bd !important;
 }
