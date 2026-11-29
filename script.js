@@ -126,12 +126,23 @@
     });
   };
   const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
+  let imagesReady = false;
   const start = () => {
     stop();
-    if (!reducedMotion && !document.hidden) {
-      timer = window.setInterval(() => show(active + 1), 5000);
+    if (imagesReady && !reducedMotion && !document.hidden) {
+      timer = window.setInterval(() => show(active + 1), 9000);
     }
   };
+  // Wait until all three hero photos are decoded so the slideshow never
+  // advances to a blank/late-loading image on the first visit.
+  Promise.allSettled(slides.map(slide => {
+    if (slide.complete && slide.naturalWidth > 0) return Promise.resolve();
+    if (typeof slide.decode === 'function') return slide.decode();
+    return new Promise(resolve => {
+      slide.addEventListener('load', resolve, { once: true });
+      slide.addEventListener('error', resolve, { once: true });
+    });
+  })).then(() => { imagesReady = true; start(); });
 
   dots.forEach((dot, i) => dot.addEventListener('click', () => {
     show(i);
@@ -160,5 +171,42 @@
   dialog.querySelector('.delivery-notice-close')?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
+  });
+})();
+
+
+/* V52: Keep every Explore Our Menu tile on one shared slideshow clock. */
+(() => {
+  const slideshows = [...document.querySelectorAll('[data-menu-slideshow]')]
+    .map(container => [...container.querySelectorAll('.category-slide')])
+    .filter(slides => slides.length > 1);
+  if (!slideshows.length) return;
+
+  // Preload the complete menu set so network loading does not make one tile lag behind.
+  const preloadTasks = slideshows.flatMap(slides => slides.map(slide => {
+    slide.loading = 'eager';
+    slide.decoding = 'async';
+    if (slide.complete) return Promise.resolve();
+    return new Promise(resolve => {
+      slide.addEventListener('load', resolve, { once: true });
+      slide.addEventListener('error', resolve, { once: true });
+    });
+  }));
+
+  let step = 0;
+  const showStep = () => {
+    slideshows.forEach(slides => {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('is-active', index === (step % slides.length));
+      });
+    });
+  };
+
+  Promise.allSettled(preloadTasks).then(() => {
+    showStep();
+    window.setInterval(() => {
+      step += 1;
+      showStep();
+    }, 3200);
   });
 })();
