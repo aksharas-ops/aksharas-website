@@ -164,17 +164,38 @@
 })();
 
 
-/* V50: Rotate through all supplied images within each Explore Our Menu tile. */
+/* V52: Keep every Explore Our Menu tile on one shared slideshow clock. */
 (() => {
-  const slideshows = [...document.querySelectorAll('[data-menu-slideshow]')];
-  slideshows.forEach((container, index) => {
-    const slides = [...container.querySelectorAll('.category-slide')];
-    if (slides.length < 2) return;
-    let active = 0;
+  const slideshows = [...document.querySelectorAll('[data-menu-slideshow]')]
+    .map(container => [...container.querySelectorAll('.category-slide')])
+    .filter(slides => slides.length > 1);
+  if (!slideshows.length) return;
+
+  // Preload the complete menu set so network loading does not make one tile lag behind.
+  const preloadTasks = slideshows.flatMap(slides => slides.map(slide => {
+    slide.loading = 'eager';
+    slide.decoding = 'async';
+    if (slide.complete) return Promise.resolve();
+    return new Promise(resolve => {
+      slide.addEventListener('load', resolve, { once: true });
+      slide.addEventListener('error', resolve, { once: true });
+    });
+  }));
+
+  let step = 0;
+  const showStep = () => {
+    slideshows.forEach(slides => {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('is-active', index === (step % slides.length));
+      });
+    });
+  };
+
+  Promise.allSettled(preloadTasks).then(() => {
+    showStep();
     window.setInterval(() => {
-      slides[active].classList.remove('is-active');
-      active = (active + 1) % slides.length;
-      slides[active].classList.add('is-active');
-    }, 3200 + (index * 170));
+      step += 1;
+      showStep();
+    }, 3200);
   });
 })();
