@@ -1753,11 +1753,11 @@ body{
 @media(prefers-reduced-motion:reduce){.category-media .category-slide{transition:none}}
 
 
-/* V58: Show the complete hero food plate instead of cropping it.
-   The full image is fitted inside the existing hero frame on desktop and mobile. */
+/* V62: Restore the V57 hero slideshow image fitting.
+   Fill the complete hero frame; do not leave beige side bars. */
 .hero-visual img,
 .hero-visual .hero-slide {
-  object-fit: contain !important;
+  object-fit: cover !important;
   object-position: center center !important;
-  background: #e8d8bd !important;
+  background: transparent !important;
 }
