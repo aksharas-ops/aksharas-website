@@ -1761,3 +1761,201 @@ body{
   object-position: center center !important;
   background: transparent !important;
 }
+
+
+/* V63: Mobile-only layout refinement for hero and Party Orders.
+   Desktop/tablet layouts are intentionally untouched. */
+@media (max-width: 680px) {
+  /* Homepage hero: balanced text block, buttons and image on narrow screens. */
+  .hero {
+    width: calc(100% - 24px) !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 0 0 24px 24px !important;
+    overflow: hidden !important;
+  }
+  .hero-copy {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 32px 18px 24px !important;
+    align-items: center !important;
+    text-align: center !important;
+    background: #fff8e9 !important;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 8.2vw, 43px) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.8px !important;
+    white-space: normal !important;
+    margin: 0 0 10px !important;
+  }
+  .hero .green-rule {
+    width: 42px !important;
+    height: 4px !important;
+    margin: 0 auto 12px !important;
+    background: #86b83e !important;
+  }
+  .hero .green-rule:after { display: none !important; }
+  .hero-copy > p {
+    max-width: 34ch !important;
+    font-size: clamp(15px, 4vw, 17px) !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+    margin: 0 auto 20px !important;
+  }
+  .hero-buttons {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .hero-buttons .order-btn,
+  .hero-buttons .party-outline {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+    padding: 10px 9px !important;
+    font-size: clamp(11px, 3.1vw, 13px) !important;
+    line-height: 1.18 !important;
+    white-space: normal !important;
+    justify-content: center !important;
+  }
+  .hero-visual {
+    width: 100% !important;
+    aspect-ratio: 1.28 / 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    border-top: 7px solid #f36b00 !important;
+    border-radius: 38px 0 0 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+  }
+  .hero-visual img,
+  .hero-visual .hero-slide {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+
+  /* Benefits remain a clear 2 x 2 grid on mobile. */
+  .benefits {
+    width: calc(100% - 24px) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    padding: 16px 12px !important;
+    gap: 15px 8px !important;
+    margin: 0 auto 24px !important;
+    border-radius: 0 0 30px 30px !important;
+  }
+  .benefits div {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    font-size: 22px !important;
+  }
+  .benefits span {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Party Orders: image first, then a readable single-column information panel. */
+  .party-banner {
+    width: calc(100% - 24px) !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+  }
+  .party-photo {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+    clip-path: none !important;
+    overflow: hidden !important;
+  }
+  .party-photo img {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    object-fit: cover !important;
+    object-position: center 48% !important;
+  }
+  .party-info {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 22px !important;
+    padding: 25px 22px 26px !important;
+  }
+  .party-heading {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+  }
+  .party-mark { font-size: 34px !important; }
+  .party-heading h2 {
+    font-size: clamp(30px, 8vw, 36px) !important;
+    line-height: 1.08 !important;
+    margin: 0 !important;
+  }
+  .party-heading p {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    margin: 6px 0 0 !important;
+  }
+  .occasions {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px 12px !important;
+    margin: 0 !important;
+    align-items: center !important;
+  }
+  .occasions div {
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    text-align: left !important;
+    font-size: 27px !important;
+    line-height: 1 !important;
+    padding: 7px 4px !important;
+    border: 0 !important;
+  }
+  .occasions small {
+    display: block !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  .party-info .enquire-btn {
+    align-self: flex-start !important;
+    justify-self: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 14px 25px !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    border-radius: 999px !important;
+  }
+}
